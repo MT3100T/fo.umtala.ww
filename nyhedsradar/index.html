@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Følg nordiske og internationale mediers omtale af Færøerne.">
+<title>Færøerne i medierne · Nyhedsradar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#142f39;--muted:#50656c;--paper:#f5f7f6;--line:#dbe4e2;--teal:#166256}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}a{color:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}:focus-visible{outline:3px solid #258e7e;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.mast{background:#fff;border-bottom:1px solid var(--line)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;text-decoration:none;font-size:1.04rem}.mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#163b43;color:white;font-size:1.25rem}.cadence{font-size:.875rem;color:var(--muted)}
+.hero{position:relative;background:#17323c url('/coast.jpg') center 53%/cover;color:#fff;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a2531f5 0%,#0a2531d9 29%,#0a253165 70%,#0a253133)}.hero .wrap{padding-block:69px 79px}.kicker{color:#b6e5d7;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.875rem;margin:0 0 17px}h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0}h1{font-size:clamp(3rem,7.5vw,5.65rem);line-height:1.01;letter-spacing:-.049em}.hero p:last-child{max-width:480px;color:#edf4f3;font-size:1.13rem;line-height:1.6;margin:23px 0 0}
+main.wrap{padding:44px 0 54px}.section-head,.controls,.meta,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px}.section-head h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em}.update{border:1px solid #bccdc9;background:#fff;color:#214641;border-radius:8px;padding:9px 14px;font-size:.9rem;font-weight:700}.status{font-size:.875rem;color:var(--muted);margin:10px 0 23px;min-height:1.25rem}.controls{border-bottom:1px solid var(--line);padding:0 0 15px}.search{border:1px solid #c6d4d1;border-radius:8px;background:white;padding:9px 12px;color:var(--ink);width:min(100%,245px)}
+.summary{color:var(--muted);font-size:.875rem;margin:17px 0 12px}.stories{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.story{min-width:0}.story{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:11px;text-decoration:none;padding:18px 19px;min-height:142px;transition:border-color .15s,box-shadow .15s}.story:hover,.story:focus-within{border-color:#86aea3;box-shadow:0 4px 16px #123b3310}.meta{color:var(--muted);font-size:.875rem;gap:8px;align-items:baseline}.meta span{color:var(--teal);font-weight:700;overflow-wrap:anywhere}.meta time{white-space:nowrap}.more{display:block;margin:22px auto 0}.foot{border-top:1px solid var(--line);padding:21px 0 28px;color:var(--muted);font-size:.85rem;flex-wrap:wrap}
+.copyright{flex-basis:100%;color:var(--ink);font-weight:700}
+.controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.25fr);align-items:end}
+.filter{display:grid;gap:6px;color:var(--muted);font-size:.875rem;font-weight:700;min-width:0}
+.filter select,.filter input{width:100%;min-width:0;max-width:none;border:1px solid #c6d4d1;border-radius:8px;background-color:#fff;color:var(--ink);font-weight:400;padding:9px 12px}
+.filter select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(135deg,var(--teal) 50%,transparent 50%);background-position:calc(100% - 16px) 51%,calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+.country-section + .country-section{margin-top:30px}
+.country-heading{font-size:1.17rem;margin:0 0 10px}
+.story-title{color:inherit;text-decoration:none}
+.story-title:hover{text-decoration:underline}
+.translation-actions{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:14px;font-size:.875rem}
+.translation-actions a{color:var(--teal);font-weight:700;text-underline-offset:3px}
+.story h4{font-size:1.08rem;line-height:1.42;margin:12px 0 0;overflow-wrap:anywhere}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.875rem}
+.tags span{padding:3px 8px;border-radius:6px;background:#edf3f1}
+.tags .positive{color:#145d46;background:#e0f2e8}
+.tags .negative{color:#8a3235;background:#f8e9e8}
+@media(max-width:1000px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.controls{grid-template-columns:1fr}}
+@media(max-width:830px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{width:calc(100% - 34px)}.mast .wrap{min-height:58px}.cadence{font-size:.82rem}.hero .wrap{padding-block:59px 64px}.hero p:last-child{font-size:1rem}.hero:before{background:linear-gradient(90deg,#0a2531f2,#0a25318c)}main.wrap{padding-top:32px}.controls{align-items:stretch;flex-direction:column}.search{width:100%}.stories{grid-template-columns:1fr}.story{min-height:0}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="brand" href="/"><span class="mark" aria-hidden="true">◎</span> Nyhedsradar</a><span class="cadence">Tjekker hvert 5. minut</span></div></header>
+<section class="hero"><div class="wrap"><p class="kicker">Nordiske og internationale medier</p><h1>Færøerne<br>i medierne</h1><p>Følg med, når nyhedsmedier omtaler Færøerne. Se de nyeste historier fra hvert udgiverland.</p></div></section>
+<main class="wrap">
+  <div class="section-head"><h2>Seneste omtale</h2><button class="update" id="refresh">Opdatér</button></div>
+  <p class="status" id="status" role="status">Henter nyheder …</p>
+  <div class="controls">
+    <label class="filter">År<select id="year"><option value="">Alle år</option></select></label>
+    <label class="filter">Måned<select id="month"><option value="">Alle måneder</option></select></label>
+    <label class="filter">Udgiverland<select id="country"><option value="">Alle lande</option></select></label>
+    <label class="filter">Emne<select id="topic"><option value="">Alle emner</option></select></label>
+    <label class="filter">Automatisk vurderet omtale<select id="tone"><option value="">Al omtale</option></select></label>
+    <label class="filter">Søg<input class="search" type="search" id="query" placeholder="Overskrift eller medie"></label>
+  </div>
+  <p class="summary" id="summary" role="status"></p>
+  <div id="stories"></div>
+  <button class="update more" id="more" hidden style="display:none">Vis flere artikler</button>
+</main>
+<footer class="wrap foot"><span>Kilder omfatter Google Nyheder, Bing News og mediernes egne feeds</span><span>Foto af Eysturoy · <a href="https://commons.wikimedia.org/wiki/File:Faroe_Islands,_Eysturoy,_Skipanes_and_Undir_G%C3%B8tuei%C3%B0i.jpg">Vincent van Zeijst</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span><strong class="copyright">© MT3100T</strong></footer>
+<script type="module">
+import { classify, countries, topics, tones, filterArticles, publicationYears, months } from '/classify.mjs';
+
+const byId = id => document.getElementById(id);
+const [refresh, status, query, stories, summary, more] = ['refresh','status','query','stories','summary','more'].map(byId);
+const selects = { year: byId('year'), month: byId('month'), country: byId('country'), topic: byId('topic'), tone: byId('tone') };
+for (const [select, labels] of [[selects.country, countries], [selects.topic, topics], [selects.tone, tones]]) {
+  for (const [value, label] of Object.entries(labels)) select.append(new Option(label, value));
+}
+const date = new Intl.DateTimeFormat('da-DK', { day:'numeric', month:'short', timeZone:'Europe/Copenhagen' });
+const checked = new Intl.DateTimeFormat('da-DK', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Copenhagen' });
+const pageSize = 6;
+let articles = [], limit = pageSize, loaded = false;
+const snapshotKey = 'faeroe-news-snapshot';
+
+function updateYears() {
+  const selection = selects.year.value;
+  const years = publicationYears(articles, Date.now(), selection);
+  selects.year.replaceChildren(new Option('Alle år', ''));
+  for (const year of years) selects.year.append(new Option(year, year));
+  selects.year.value = selection;
+}
+for (const [value, label] of months) selects.month.append(new Option(label, value));
+updateYears();
+
+function show(data, saved = false) {
+  articles = data.articles.map(classify);
+  updateYears();
+  loaded = true;
+  status.textContent = (saved || data.stale ? 'Viser gemte artikler · Sidst tjekket ' : 'Sidst tjekket ') + checked.format(data.checkedAt) +
+    (!saved && !data.stale && data.feeds < data.totalFeeds ? ' · ' + data.feeds + ' af ' + data.totalFeeds + ' feeds tilgængelige' : '');
+  render();
+}
+try {
+  const data = JSON.parse(localStorage.getItem(snapshotKey));
+  if (data?.articles?.length && Number.isFinite(data.checkedAt)) show(data, true);
+} catch {
+  // A browser may disable storage.
+}
+function translationLink(label, path, parameters, title) {
+  const url = new URL(path, 'https://translate.google.com');
+  url.search = new URLSearchParams({ sl: 'auto', tl: 'da', ...parameters });
+  const link = document.createElement('a');
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = label;
+  link.setAttribute('aria-label', label + ' med Google Oversæt – ' + title);
+  return link;
+}
+
+function renderCard(article) {
+  const item = document.createElement('li');
+  item.className = 'story';
+  const link = document.createElement('a');
+  link.className = 'story-title';
+  link.href = article.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const source = document.createElement('span');
+  source.textContent = article.source;
+  const time = document.createElement('time');
+  time.dateTime = new Date(article.published).toISOString();
+  time.textContent = date.format(article.published);
+  const title = document.createElement('h4');
+  link.textContent = article.title;
+  title.append(link);
+  const tags = document.createElement('div');
+  tags.className = 'tags';
+  const topicLabel = document.createElement('span');
+  topicLabel.textContent = topics[article.topic];
+  const toneLabel = document.createElement('span');
+  toneLabel.className = article.tone;
+  toneLabel.textContent = tones[article.tone];
+  tags.append(topicLabel, toneLabel);
+  meta.append(source, time);
+  const translations = document.createElement('div');
+  translations.className = 'translation-actions';
+  translations.append(translationLink('Oversæt overskriften', '/', { text: article.title, op: 'translate' }, article.title));
+  const articleUrl = URL.parse(article.url);
+  if (articleUrl?.protocol === 'https:' && articleUrl.hostname !== 'news.google.com') {
+    translations.append(translationLink('Læs artiklen på dansk', '/translate', { u: articleUrl.href }, article.title));
+  }
+  item.append(meta, title, tags, translations);
+  return item;
+}
+
+function render() {
+  const period = { year: selects.year.value, month: selects.month.value };
+  const results = filterArticles(articles, {
+    ...period, country: selects.country.value, topic: selects.topic.value, tone: selects.tone.value, query: query.value,
+  });
+  let emptyMessage = 'Ingen artikler passer til de valgte filtre.';
+  if ((period.year || period.month) && !results.length && !filterArticles(articles, { ...period, query: '' }).length) {
+    const month = period.month ? selects.month.selectedOptions[0].text.toLocaleLowerCase('da') : '';
+    const label = [month, period.year].filter(Boolean).join(' ');
+    emptyMessage = 'Der er ingen gemte artikler for ' + label + '.';
+  }
+  summary.textContent = loaded ? (results.length ? results.length + (results.length === 1 ? ' artikel' : ' artikler') : emptyMessage) : '';
+  const byCountry = Map.groupBy(results, article => article.country);
+  const sections = [];
+  for (const [country, label] of Object.entries(countries)) {
+    const entries = byCountry.get(country);
+    if (!entries?.length) continue;
+    const section = document.createElement('section');
+    section.className = 'country-section';
+    const heading = document.createElement('h3');
+    heading.className = 'country-heading';
+    heading.textContent = label;
+    const list = document.createElement('ul');
+    list.className = 'stories';
+    list.append(...entries.slice(0, limit).map(renderCard));
+    section.append(heading, list);
+    sections.push(section);
+  }
+  stories.replaceChildren(...sections);
+  more.hidden = ![...byCountry.values()].some(entries => entries.length > limit);
+  more.style.display = more.hidden ? 'none' : '';
+}
+async function load() {
+  if (refresh.disabled) return;
+  refresh.disabled = true;
+  try {
+    const response = await fetch('/api/news', { cache:'no-store' });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    show(data);
+    try { localStorage.setItem(snapshotKey, JSON.stringify(data)); } catch {}
+  } catch {
+    status.textContent = loaded ? 'Kunne ikke tjekke efter nye artikler. Viser senest hentede artikler.' : 'Nyhederne kunne ikke hentes. Prøv igen om lidt.';
+  } finally {
+    refresh.disabled = false;
+  }
+}
+function applyFilters() {
+  limit = pageSize;
+  render();
+}
+for (const select of Object.values(selects)) select.addEventListener('change', applyFilters);
+query.addEventListener('input', applyFilters);
+more.addEventListener('click', () => { limit += pageSize; render(); });
+refresh.addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+setInterval(load, 300_000);
+</script>
+</body>
+</html>
