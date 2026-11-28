@@ -57,6 +57,13 @@ main.wrap{padding:44px 0 54px}.section-head,.controls,.meta,.foot{display:flex;a
   <button class="update more" id="more" hidden style="display:none">Vis flere artikler</button>
 </main>
 <footer class="wrap foot"><span>Kilder omfatter Google Nyheder, Bing News og mediernes egne feeds</span><span>Foto af Eysturoy · <a href="https://commons.wikimedia.org/wiki/File:Faroe_Islands,_Eysturoy,_Skipanes_and_Undir_G%C3%B8tuei%C3%B0i.jpg">Vincent van Zeijst</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span><strong class="copyright">© MT3100T</strong></footer>
+<script>
+const pageUrl = new URL(window.location.href);
+if (pageUrl.searchParams.get('version') === 'github') {
+  pageUrl.searchParams.delete('version');
+  history.replaceState(history.state, '', pageUrl);
+}
+</script>
 <script type="module">
 import { classify, countries, topics, tones, filterArticles, publicationYears, months } from './nyhedsradar/classify.mjs';
 
