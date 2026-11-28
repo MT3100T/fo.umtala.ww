@@ -1,5 +1,7 @@
 # Færøerne i medierne
 
-[Åbn Nyhedsradar](https://faeroe-radar.exactfolio2.chatgpt.site/)
+[Åbn Nyhedsradar på GitHub Pages](https://mt3100t.github.io/fo.umtala.ww/)
 
-GitHub Pages åbner den udgivne nyhedsradar. Kildekoden ligger i `nyhedsradar/`. Kør `npm run build` i den mappe for at bygge Worker-filen i `dist/server/index.js`.
+Nyhedsoversigten åbner direkte på GitHub Pages. GitHub Actions henter artikler ca. hvert kvarter og gemmer resultatet i `news.json`. Ved et udfald bevares den senest hentede oversigt.
+
+Kør `node nyhedsradar/refresh-pages.mjs` for at opdatere nyhedsfilen lokalt.
